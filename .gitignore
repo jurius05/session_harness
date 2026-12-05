@@ -1,0 +1,37 @@
+# Hemmeligheter og miljøvariabler
+*.env
+.env
+.env.*
+!.env.example
+SECRETS.env
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code lokale innstillinger
+.claude/settings.local.json
+
+# Logger og midlertidige filer
+*.log
+tmp/
+temp/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

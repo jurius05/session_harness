@@ -1,0 +1,1 @@
+Denne appen er et personlig prosjekt. Den henter kun mine egne WHOOP-data, lagrer dem lokalt på min maskin, og deler dem ikke med noen tredjepart.
