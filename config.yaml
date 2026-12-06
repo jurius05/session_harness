@@ -1,0 +1,15 @@
+whoop:
+  urls:
+    auth_url: "https://api.prod.whoop.com/oauth/oauth2/auth"
+    token_url: "https://api.prod.whoop.com/oauth/oauth2/token"
+    base_url: "https://api.prod.whoop.com/developer/v2/"
+    redirect_url: "http://localhost:8080/callback"
+
+  scopes:
+    recovery: "read:recovery"
+    cycles: "read:cycles"
+    sleep: "read:sleep"
+    workout: "read:workout"
+    profile: "read:profile"
+    body_measurement: "read:body_measurement"
+    offline: "offline"
