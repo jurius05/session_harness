@@ -1,7 +1,7 @@
 import secrets, webbrowser, urllib.parse, urllib.request, json
 from http.server import BaseHTTPRequestHandler, HTTPServer
-import settings
-from token_store import get_access_token, save
+from harness import settings
+from harness.whoop.tokens import save
 
 result = {}
 state = secrets.token_urlsafe(6) #sikkerhetsskyld

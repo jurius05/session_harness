@@ -1,0 +1,9 @@
+[project]
+name = "session-harness"
+version = "0.1.0"
+description = "Personlig treningsharness basert på egne WHOOP-data"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv",
+    "pyyaml",
+]

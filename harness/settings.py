@@ -4,7 +4,8 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parents[1]  # prosjektroten
+DATA_DIR = BASE_DIR / "data"
 
 # Les config.yaml
 with open(BASE_DIR / "config.yaml", encoding="utf-8") as f:

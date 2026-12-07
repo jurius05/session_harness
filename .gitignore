@@ -36,5 +36,5 @@ __pycache__/
 .venv/
 venv/
 
-# OAuth-tokens (lages av auth.py)
-tokens.json
+# Lokale data: tokens, cache, database
+data/

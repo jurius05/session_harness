@@ -3,7 +3,7 @@ import unittest
 import urllib.request
 from http.server import HTTPServer
 
-import auth
+from harness.whoop import auth
 
 
 class TestCallback(unittest.TestCase):
