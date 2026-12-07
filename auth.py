@@ -1,9 +1,10 @@
 import secrets, webbrowser, urllib.parse, urllib.request, json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import settings
+from token_store import get_access_token, save
 
 result = {}
-state = secrets.token_urlsafe(16) #sikkerhetsskyld
+state = secrets.token_urlsafe(6) #sikkerhetsskyld
 
 class Callback(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -16,29 +17,34 @@ class Callback(BaseHTTPRequestHandler):
         self.wfile.write("Innlogget! Du kan lukke denne fanen.".encode())
     def log_message(self, *a): pass
 
-# 1) Åpne nettleseren på innloggingssiden
-params = urllib.parse.urlencode({
-    "response_type": "code",
-    "client_id": settings.CLIENT_ID,
-    "redirect_uri": settings.REDIRECT_URI,
-    "scope": settings.SCOPES,
-    "state": state,
-})
-webbrowser.open(f"{settings.AUTH_URL}?{params}")
+def main():
+    # 1) Åpne nettleseren på innloggingssiden
+    params = urllib.parse.urlencode({
+        "response_type": "code",
+        "client_id": settings.CLIENT_ID,
+        "redirect_uri": settings.REDIRECT_URI,
+        "scope": settings.SCOPES,
+        "state": state,
+    })
+    webbrowser.open(f"{settings.AUTH_URL}?{params}")
 
-# 2) Vent på at nettleseren sendes tilbake til localhost
-HTTPServer(("localhost", 8080), Callback).handle_request() #server som lytter på port 8080
-assert result["state"] == state, "state stemmer ikke, avbryter"
+    # 2) Vent på at nettleseren sendes tilbake til localhost
+    HTTPServer(("localhost", 8080), Callback).handle_request() #server som lytter på port 8080
+    assert result["state"] == state, "state stemmer ikke, avbryter"
 
-# 3) Bytt koden mot en token
-data = urllib.parse.urlencode({
-    "grant_type": "authorization_code",
-    "code": result["code"],
-    "client_id": settings.CLIENT_ID,
-    "client_secret": settings.CLIENT_SECRET,
-    "redirect_uri": settings.REDIRECT_URI,
-}).encode()
+    # 3) Bytt koden mot en token
+    data = urllib.parse.urlencode({
+        "grant_type": "authorization_code",
+        "code": result["code"],
+        "client_id": settings.CLIENT_ID,
+        "client_secret": settings.CLIENT_SECRET,
+        "redirect_uri": settings.REDIRECT_URI,
+    }).encode()
 
-with urllib.request.urlopen(urllib.request.Request(settings.TOKEN_URL, data=data)) as r:
-    tokens = json.load(r)
-print(tokens.keys())  # access_token, refresh_token (med offline-scope)
+    with urllib.request.urlopen(urllib.request.Request(settings.TOKEN_URL, data=data)) as r:
+        tokens = json.load(r)
+    save(tokens)
+
+
+if __name__ == "__main__":
+    main()

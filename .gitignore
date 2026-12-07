@@ -35,3 +35,6 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# OAuth-tokens (lages av auth.py)
+tokens.json

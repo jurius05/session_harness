@@ -21,5 +21,8 @@ SCOPES = " ".join(_whoop["scopes"].values())
 
 # Les SECRETS.env
 load_dotenv(BASE_DIR / "SECRETS.env")
-CLIENT_ID = os.getenv("WHOOP_CLIENT_ID")          # bytt til navnene i filen din
-CLIENT_SECRET = os.getenv("WHOOP_CLIENT_SECRET")
+CLIENT_ID = os.getenv("Client_id")
+CLIENT_SECRET = os.getenv("Client_secret")
+
+if not CLIENT_ID or not CLIENT_SECRET:
+    raise RuntimeError("Fant ikke Client_id/Client_secret i SECRETS.env")
